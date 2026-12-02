@@ -1,5 +1,6 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react-swc";
+import fs from "fs";
 import path from "path";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 
@@ -17,6 +18,7 @@ const CLEAN_URL_PAGES = new Set([
   "privacy-policy",
   "terms-of-service",
   "contact",
+  "404",
 ]);
 
 function cleanUrlsPlugin(): Plugin {
@@ -42,6 +44,31 @@ function cleanUrlsPlugin(): Plugin {
     },
     configurePreviewServer(server) {
       server.middlewares.use(rewriteCleanUrl);
+      server.middlewares.use((req, res, next) => {
+        const pathname = (req.url ?? "/").split("?")[0];
+        if (pathname === "/" || pathname.startsWith("/assets/")) {
+          next();
+          return;
+        }
+        const distDir = path.resolve(__dirname, "dist");
+        const candidate = path.resolve(distDir, pathname.replace(/^\/+/, ""));
+        if (
+          candidate.startsWith(`${distDir}${path.sep}`) &&
+          fs.existsSync(candidate) &&
+          fs.statSync(candidate).isFile()
+        ) {
+          next();
+          return;
+        }
+        const notFoundPath = path.join(distDir, "404.html");
+        if (fs.existsSync(notFoundPath)) {
+          res.statusCode = 404;
+          res.setHeader("Content-Type", "text/html; charset=utf-8");
+          res.end(fs.readFileSync(notFoundPath, "utf8"));
+          return;
+        }
+        next();
+      });
     },
   };
 }
@@ -49,7 +76,8 @@ function cleanUrlsPlugin(): Plugin {
 function htmlHeadPlugin(clientId: string): Plugin {
   return {
     name: "inject-theme-and-adsense",
-    transformIndexHtml() {
+    transformIndexHtml(_html, ctx) {
+      const isErrorPage = path.basename(ctx.filename) === "404.html";
       const tags: {
         tag: string;
         attrs?: Record<string, string | boolean>;
@@ -68,7 +96,7 @@ function htmlHeadPlugin(clientId: string): Plugin {
         },
       ];
 
-      if (clientId) {
+      if (clientId && !isErrorPage) {
         tags.push(
           {
             tag: "meta",
@@ -128,6 +156,7 @@ export default defineConfig(({ mode }) => {
           privacyPolicy: path.resolve(__dirname, "privacy-policy.html"),
           termsOfService: path.resolve(__dirname, "terms-of-service.html"),
           contact: path.resolve(__dirname, "contact.html"),
+          notFound: path.resolve(__dirname, "404.html"),
         },
         output: {
           experimentalMinChunkSize: 15000,

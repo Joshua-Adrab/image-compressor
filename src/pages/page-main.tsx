@@ -39,9 +39,10 @@ async function loadPage(): Promise<ReactElement> {
       const { default: ContactPage } = await import("@/pages/contact-page");
       return <ContactPage />;
     }
+    case "not-found":
     default: {
-      const { default: AboutPage } = await import("@/pages/about-page");
-      return <AboutPage />;
+      const { default: NotFoundPage } = await import("@/pages/not-found-page");
+      return <NotFoundPage />;
     }
   }
 }

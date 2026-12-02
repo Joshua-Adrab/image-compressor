@@ -21,6 +21,7 @@ const PAGES = [
   { file: "privacy-policy.html", key: "privacy" },
   { file: "terms-of-service.html", key: "terms" },
   { file: "contact.html", key: "contact" },
+  { file: "404.html", key: "not-found" },
 ];
 
 const env = loadEnv("production", rootDir, "");

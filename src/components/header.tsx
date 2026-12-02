@@ -12,7 +12,8 @@ export type SitePage =
   | "about"
   | "contact"
   | "privacy"
-  | "terms";
+  | "terms"
+  | "not-found";
 
 interface HeaderProps {
   activePage?: SitePage;
