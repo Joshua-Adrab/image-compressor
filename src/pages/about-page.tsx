@@ -113,7 +113,7 @@ const AboutPage = () => {
             smallest possible files at the highest visual clarity. Have a
             question or suggestion? Reach out anytime via our{" "}
             <a
-              href="/contact.html"
+              href="/contact"
               className="text-brand font-medium underline underline-offset-4"
             >
               Contact page
@@ -129,7 +129,7 @@ const AboutPage = () => {
               <ArrowRight className="size-4" aria-hidden="true" />
             </a>
             <a
-              href="/guide.html"
+              href="/guide"
               className="border-border bg-background text-foreground hover:border-brand/50 inline-flex items-center rounded-xl border px-4 py-2 text-sm font-medium transition-colors"
             >
               Read Optimization Guide

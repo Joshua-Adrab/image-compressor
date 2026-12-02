@@ -50,7 +50,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="/compress-jpg.html"
+                  href="/compress-jpg"
                   className="hover:text-brand inline-block py-1 transition-colors"
                 >
                   Compress JPG &amp; JPEG
@@ -58,7 +58,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="/compress-png.html"
+                  href="/compress-png"
                   className="hover:text-brand inline-block py-1 transition-colors"
                 >
                   Compress PNG
@@ -66,7 +66,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="/png-to-webp.html"
+                  href="/png-to-webp"
                   className="hover:text-brand inline-block py-1 transition-colors"
                 >
                   PNG to WebP Converter
@@ -74,7 +74,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="/compress-webp.html"
+                  href="/compress-webp"
                   className="hover:text-brand inline-block py-1 transition-colors"
                 >
                   Compress WebP
@@ -82,7 +82,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="/guide.html"
+                  href="/guide"
                   className="hover:text-brand inline-block py-1 transition-colors"
                 >
                   Image Optimization Guide
@@ -114,7 +114,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="/about.html"
+                  href="/about"
                   className="hover:text-brand inline-block py-1 transition-colors"
                 >
                   About Us
@@ -122,7 +122,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="/contact.html"
+                  href="/contact"
                   className="hover:text-brand inline-block py-1 transition-colors"
                 >
                   Contact &amp; Support
@@ -138,7 +138,7 @@ const Footer = () => {
             <ul className="space-y-0.5 text-xs">
               <li>
                 <a
-                  href="/privacy-policy.html"
+                  href="/privacy-policy"
                   className="hover:text-brand inline-block py-1 transition-colors"
                 >
                   Privacy Policy
@@ -146,7 +146,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="/terms-of-service.html"
+                  href="/terms-of-service"
                   className="hover:text-brand inline-block py-1 transition-colors"
                 >
                   Terms of Service

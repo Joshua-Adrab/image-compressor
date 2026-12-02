@@ -40,7 +40,7 @@ const SUPPORT_CHANNELS = [
     description:
       "Looking for recommended quality presets, Core Web Vitals advice, or answers about PNG transparency and WebP compatibility? Check our guide and FAQ first.",
     cta: "Browse Optimization Guide",
-    href: "/guide.html",
+    href: "/guide",
   },
 ] as const;
 

@@ -165,7 +165,7 @@ const PrivacyPolicyPage = () => {
               revision. If you have questions about this policy, please reach
               out through our{" "}
               <a
-                href="/contact.html"
+                href="/contact"
                 className="text-brand font-medium underline underline-offset-4"
               >
                 Contact page

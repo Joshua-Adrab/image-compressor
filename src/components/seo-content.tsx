@@ -497,7 +497,7 @@ const SeoContent = () => {
           </div>
         </div>
         <a
-          href="/guide.html"
+          href="/guide"
           className="bg-brand text-brand-foreground hover:bg-brand/90 inline-flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold shadow-xs transition-colors"
         >
           Read the Guide

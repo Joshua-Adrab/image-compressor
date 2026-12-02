@@ -20,9 +20,9 @@ interface HeaderProps {
 
 const NAV_LINKS: { page: SitePage; label: string; href: string }[] = [
   { page: "home", label: "Compressor", href: "/" },
-  { page: "guide", label: "Guide", href: "/guide.html" },
-  { page: "about", label: "About", href: "/about.html" },
-  { page: "contact", label: "Contact", href: "/contact.html" },
+  { page: "guide", label: "Guide", href: "/guide" },
+  { page: "about", label: "About", href: "/about" },
+  { page: "contact", label: "Contact", href: "/contact" },
 ];
 
 const Header = ({ activePage = "home" }: HeaderProps) => {

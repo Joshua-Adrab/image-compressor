@@ -7,6 +7,45 @@ const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("vite-ui-t
 
 const THEME_INIT_STYLE = `html{background-color:#f1f3f8;background-color:oklch(0.962 0.005 255);color-scheme:light}html.dark{background-color:#0b0c10;background-color:oklch(0.135 0.006 260);color-scheme:dark}`;
 
+const CLEAN_URL_PAGES = new Set([
+  "compress-jpg",
+  "compress-png",
+  "png-to-webp",
+  "compress-webp",
+  "guide",
+  "about",
+  "privacy-policy",
+  "terms-of-service",
+  "contact",
+]);
+
+function cleanUrlsPlugin(): Plugin {
+  const rewriteCleanUrl = (
+    req: { url?: string },
+    _res: unknown,
+    next: () => void
+  ) => {
+    if (req.url) {
+      const [pathname, query] = req.url.split("?");
+      const slug = pathname.replace(/^\/+|\/+$/g, "");
+      if (CLEAN_URL_PAGES.has(slug)) {
+        req.url = `/${slug}.html${query ? `?${query}` : ""}`;
+      }
+    }
+    next();
+  };
+
+  return {
+    name: "clean-urls",
+    configureServer(server) {
+      server.middlewares.use(rewriteCleanUrl);
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(rewriteCleanUrl);
+    },
+  };
+}
+
 function htmlHeadPlugin(clientId: string): Plugin {
   return {
     name: "inject-theme-and-adsense",
@@ -59,7 +98,12 @@ export default defineConfig(({ mode }) => {
   const adsenseClient = env.VITE_ADSENSE_CLIENT?.trim() ?? "";
 
   return {
-    plugins: [react(), tailwindcss(), htmlHeadPlugin(adsenseClient)],
+    plugins: [
+      react(),
+      tailwindcss(),
+      cleanUrlsPlugin(),
+      htmlHeadPlugin(adsenseClient),
+    ],
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "./src"),

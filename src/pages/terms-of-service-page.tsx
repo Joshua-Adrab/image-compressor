@@ -123,7 +123,7 @@ const TermsOfServicePage = () => {
               or privacy practices of external websites or advertisers. Please
               see our{" "}
               <a
-                href="/privacy-policy.html"
+                href="/privacy-policy"
                 className="text-brand font-medium underline underline-offset-4"
               >
                 Privacy Policy
@@ -138,7 +138,7 @@ const TermsOfServicePage = () => {
               Questions regarding these Terms of Service can be directed to our
               team via the{" "}
               <a
-                href="/contact.html"
+                href="/contact"
                 className="text-brand font-medium underline underline-offset-4"
               >
                 Contact page

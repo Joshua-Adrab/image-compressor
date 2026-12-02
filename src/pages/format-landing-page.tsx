@@ -126,7 +126,7 @@ const FormatLandingPage = ({ pageKey }: FormatLandingPageProps) => {
               </a>
             ))}
             <a
-              href="/guide.html"
+              href="/guide"
               className="bg-card border-border hover:border-brand/50 group flex items-center justify-between rounded-xl border px-4 py-3 text-sm font-semibold shadow-2xs transition-colors"
             >
               <span className="inline-flex items-center gap-1.5">

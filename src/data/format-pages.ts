@@ -26,7 +26,7 @@ export interface FormatPageConfig {
 export const FORMAT_PAGES: Record<FormatPageKey, FormatPageConfig> = {
   "compress-jpg": {
     key: "compress-jpg",
-    href: "/compress-jpg.html",
+    href: "/compress-jpg",
     shortName: "Compress JPG",
     breadcrumb: "Compress JPG",
     titleLead: "Compress JPG & JPEG",
@@ -88,7 +88,7 @@ export const FORMAT_PAGES: Record<FormatPageKey, FormatPageConfig> = {
   },
   "compress-png": {
     key: "compress-png",
-    href: "/compress-png.html",
+    href: "/compress-png",
     shortName: "Compress PNG",
     breadcrumb: "Compress PNG",
     titleLead: "Compress PNG images",
@@ -150,7 +150,7 @@ export const FORMAT_PAGES: Record<FormatPageKey, FormatPageConfig> = {
   },
   "png-to-webp": {
     key: "png-to-webp",
-    href: "/png-to-webp.html",
+    href: "/png-to-webp",
     shortName: "PNG to WebP",
     breadcrumb: "PNG to WebP",
     titleLead: "Convert PNG & JPG to WebP",
@@ -212,7 +212,7 @@ export const FORMAT_PAGES: Record<FormatPageKey, FormatPageConfig> = {
   },
   "compress-webp": {
     key: "compress-webp",
-    href: "/compress-webp.html",
+    href: "/compress-webp",
     shortName: "Compress WebP",
     breadcrumb: "Compress WebP",
     titleLead: "Compress WebP images",
