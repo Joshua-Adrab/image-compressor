@@ -1,0 +1,42 @@
+{
+  "short_name": "Image Compressor",
+  "name": "Image Compressor — Free Local Image Optimizer",
+  "description": "Compress JPG, JPEG, PNG, and WebP images locally on your device with zero uploads, batch ZIP export, and offline support.",
+  "lang": "en",
+  "categories": ["utilities", "photo", "productivity"],
+  "icons": [
+    {
+      "src": "logo180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "logo48.svg",
+      "sizes": "48x48",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "logo192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "logo.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#ffffff",
+  "background_color": "#f1f3f8"
+}
