@@ -19,9 +19,18 @@
 }
 
 html {
+  background-color: #f1f3f8;
+  background-color: oklch(0.962 0.005 255);
+  color-scheme: light;
   scroll-behavior: smooth;
   font-variation-settings: normal;
   scrollbar-width: thin;
+}
+
+html.dark {
+  background-color: #0b0c10;
+  background-color: oklch(0.135 0.006 260);
+  color-scheme: dark;
 }
 
 :root {

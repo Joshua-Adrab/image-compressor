@@ -2,11 +2,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react-swc";
 import fs from "fs";
 import path from "path";
-import { defineConfig, loadEnv, type Plugin } from "vite";
-
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("vite-ui-theme")||"system";var d=t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;r.classList.remove("light","dark");r.classList.add(d?"dark":"light");r.style.colorScheme=d?"dark":"light";}catch(e){}})();`;
-
-const THEME_INIT_STYLE = `html{background-color:#f1f3f8;background-color:oklch(0.962 0.005 255);color-scheme:light}html.dark{background-color:#0b0c10;background-color:oklch(0.135 0.006 260);color-scheme:dark}`;
+import { defineConfig, type Plugin } from "vite";
 
 const CLEAN_URL_PAGES = new Set([
   "compress-jpg",
@@ -73,65 +69,9 @@ function cleanUrlsPlugin(): Plugin {
   };
 }
 
-function htmlHeadPlugin(clientId: string): Plugin {
-  return {
-    name: "inject-theme-and-adsense",
-    transformIndexHtml(_html, ctx) {
-      const isErrorPage = path.basename(ctx.filename) === "404.html";
-      const tags: {
-        tag: string;
-        attrs?: Record<string, string | boolean>;
-        children?: string;
-        injectTo: "head-prepend" | "head";
-      }[] = [
-        {
-          tag: "script",
-          children: THEME_INIT_SCRIPT,
-          injectTo: "head-prepend",
-        },
-        {
-          tag: "style",
-          children: THEME_INIT_STYLE,
-          injectTo: "head-prepend",
-        },
-      ];
-
-      if (clientId && !isErrorPage) {
-        tags.push(
-          {
-            tag: "meta",
-            attrs: { name: "google-adsense-account", content: clientId },
-            injectTo: "head",
-          },
-          {
-            tag: "script",
-            attrs: {
-              async: true,
-              src: `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${clientId}`,
-              crossorigin: "anonymous",
-            },
-            injectTo: "head",
-          }
-        );
-      }
-
-      return tags;
-    },
-  };
-}
-
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), "");
-  const adsenseClient = env.VITE_ADSENSE_CLIENT?.trim() ?? "";
-
-  return {
-    plugins: [
-      react(),
-      tailwindcss(),
-      cleanUrlsPlugin(),
-      htmlHeadPlugin(adsenseClient),
-    ],
+export default defineConfig({
+  plugins: [react(), tailwindcss(), cleanUrlsPlugin()],
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "./src"),
@@ -161,8 +101,7 @@ export default defineConfig(({ mode }) => {
         output: {
           experimentalMinChunkSize: 15000,
         },
-        treeshake: true,
-      },
+      treeshake: true,
     },
-  };
+  },
 });
