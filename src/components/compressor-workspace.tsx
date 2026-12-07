@@ -13,11 +13,13 @@ const CompressedImagesGrid = lazy(
 interface CompressorWorkspaceProps {
   initialQuality?: number;
   initialFormat?: OutputFormat;
+  initialTargetSizeKB?: number | null;
 }
 
 const CompressorWorkspace = ({
   initialQuality = 60,
   initialFormat = "auto",
+  initialTargetSizeKB = null,
 }: CompressorWorkspaceProps) => {
   const {
     compressedImages,
@@ -25,13 +27,19 @@ const CompressorWorkspace = ({
     loading,
     quality,
     outputFormat,
+    targetSizeKB,
     compressProgress,
     handleImageUpload,
     onQualityChange,
     onFormatChange,
+    onTargetSizeKBChange,
     removeImage,
     resetCompression,
-  } = useImageCompression({ initialQuality, initialFormat });
+  } = useImageCompression({
+    initialQuality,
+    initialFormat,
+    initialTargetSizeKB,
+  });
 
   const resultsRef = useRef<HTMLDivElement>(null);
   const previousCountRef = useRef(0);
@@ -64,8 +72,10 @@ const CompressorWorkspace = ({
       <ImageQualitySlider
         value={quality}
         outputFormat={outputFormat}
+        targetSizeKB={targetSizeKB}
         onQualityChange={onQualityChange}
         onFormatChange={onFormatChange}
+        onTargetSizeKBChange={onTargetSizeKBChange}
       />
 
       <div className="space-y-4" ref={resultsRef}>

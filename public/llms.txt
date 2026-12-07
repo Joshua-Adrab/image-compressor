@@ -1,0 +1,44 @@
+# Free Image Compressor
+
+> Free, open-source, 100% client-side image compression and format conversion web app. All processing runs locally in the user's browser memory using HTML5 Canvas encoders with zero server uploads, zero file limits, offline PWA support, EXIF metadata removal, Target Size (KB) binary-search compression, and batch ZIP export.
+
+- Website: https://freeimagecompressor.space/
+- Source Code (MIT License): https://github.com/Joshua-Adrab/image-compressor
+- Privacy Guarantee: Zero files are ever uploaded, transmitted, or stored on external servers.
+- Supported Input Formats: JPG, JPEG, PNG, WebP
+- Supported Output Formats: Auto (keeps JPG/WebP, converts PNG to WebP with transparency), WebP, JPEG, PNG
+- Key Capabilities: Manual quality presets (Compact 40%, Balanced 60%, High 80%, Max 95%), exact Target Size KB mode (5 KB to 10,240 KB), Smart Size Guard fallback, clipboard paste (Ctrl+V / Cmd+V), unlimited batch processing, and one-click ZIP archive export.
+
+## Core Tools
+
+- [Online Image Compressor](https://freeimagecompressor.space/): Main local JPG, PNG, and WebP compressor with Target KB mode and batch ZIP download.
+- [Compress JPG & JPEG](https://freeimagecompressor.space/compress-jpg): Local JPEG photo optimizer with automatic EXIF/GPS stripping.
+- [Compress PNG](https://freeimagecompressor.space/compress-png): Local PNG compressor preserving alpha transparency via smart WebP encoding.
+- [Compress WebP](https://freeimagecompressor.space/compress-webp): Re-optimize oversized or lossless WebP images with Smart Size Guard.
+- [Bulk Image Compressor](https://freeimagecompressor.space/bulk-image-compressor): Batch-compress dozens of images locally and export one ZIP archive.
+- [Remove EXIF Metadata](https://freeimagecompressor.space/remove-exif-metadata): Strip hidden GPS coordinates and camera EXIF data privately on-device.
+
+## Compress Image to Exact File Size (KB / MB)
+
+- [Compress Image to 20 KB](https://freeimagecompressor.space/compress-image-to-20kb): For signatures, exam portals, and strict upload limits.
+- [Compress Image to 50 KB](https://freeimagecompressor.space/compress-image-to-50kb): For passport photos, visa applications, and government ID forms.
+- [Compress Image to 100 KB](https://freeimagecompressor.space/compress-image-to-100kb): For job applications, certificates, and fast web cards.
+- [Compress Image to 200 KB](https://freeimagecompressor.space/compress-image-to-200kb): For Shopify product galleries, WordPress banners, and Core Web Vitals.
+- [Compress Image to 500 KB](https://freeimagecompressor.space/compress-image-to-500kb): For crisp high-resolution portfolios and document scans.
+- [Compress Image to 1 MB](https://freeimagecompressor.space/compress-image-to-1mb): For shrinking 4K smartphone and DSLR photos under 1 MB.
+
+## Format Converters
+
+- [PNG to WebP Converter](https://freeimagecompressor.space/png-to-webp): Batch-convert PNG graphics to lightweight WebP with transparency kept.
+- [JPG to WebP Converter](https://freeimagecompressor.space/jpg-to-webp): Convert JPEG photos to next-gen WebP 25–35% smaller for faster LCP.
+- [WebP to JPG Converter](https://freeimagecompressor.space/webp-to-jpg): Convert WebP files into universally compatible JPGs locally.
+- [WebP to PNG Converter](https://freeimagecompressor.space/webp-to-png): Convert WebP stickers and logos to lossless transparent PNGs.
+- [PNG to JPG Converter](https://freeimagecompressor.space/png-to-jpg): Turn heavy PNG screenshots into compact JPGs.
+
+## Documentation & Trust
+
+- [Web Image Optimization Guide](https://freeimagecompressor.space/guide): Technical guide to lossy vs. lossless codecs, WebP vs. JPEG vs. PNG, and Core Web Vitals LCP.
+- [About Image Compressor](https://freeimagecompressor.space/about): Architecture, privacy commitment, and open-source verification.
+- [Privacy Policy](https://freeimagecompressor.space/privacy-policy): On-device processing guarantees and storage disclosures.
+- [Terms of Service](https://freeimagecompressor.space/terms-of-service): Usage terms and ownership rights.
+- [Contact & Support](https://freeimagecompressor.space/contact): Bug reports, feedback, and legal inquiries.

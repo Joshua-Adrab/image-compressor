@@ -14,6 +14,7 @@ const QUALITY_DEBOUNCE_MS = 180;
 interface UseImageCompressionOptions {
   initialQuality?: number;
   initialFormat?: OutputFormat;
+  initialTargetSizeKB?: number | null;
 }
 
 interface FileEntry {
@@ -24,6 +25,7 @@ interface FileEntry {
 export const useImageCompression = ({
   initialQuality = DEFAULT_QUALITY,
   initialFormat = DEFAULT_FORMAT,
+  initialTargetSizeKB = null,
 }: UseImageCompressionOptions = {}) => {
   const [compressedImages, setCompressedImages] = useState<CompressedImage[]>(
     []
@@ -32,12 +34,16 @@ export const useImageCompression = ({
   const [loading, setLoading] = useState(false);
   const [quality, setQuality] = useState(initialQuality);
   const [outputFormat, setOutputFormat] = useState<OutputFormat>(initialFormat);
+  const [targetSizeKB, setTargetSizeKB] = useState<number | null>(
+    initialTargetSizeKB
+  );
   const [compressProgress, setCompressProgress] = useState(0);
 
   const activeImagesRef = useRef<CompressedImage[]>([]);
   const entriesRef = useRef<FileEntry[]>([]);
   const qualityRef = useRef(initialQuality);
   const formatRef = useRef<OutputFormat>(initialFormat);
+  const targetSizeKBRef = useRef<number | null>(initialTargetSizeKB);
   const loadingRef = useRef(false);
   const abortControllerRef = useRef<AbortController | null>(null);
   const debounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -55,6 +61,7 @@ export const useImageCompression = ({
       targetFiles: File[],
       targetQuality: number,
       targetFormat: OutputFormat,
+      targetKB: number | null,
       mode: "replace" | "append"
     ) => {
       abortControllerRef.current?.abort();
@@ -75,7 +82,8 @@ export const useImageCompression = ({
           targetFormat,
           setCompressProgress,
           controller.signal,
-          existingNames
+          existingNames,
+          targetKB
         );
 
         if (controller.signal.aborted) {
@@ -158,6 +166,7 @@ export const useImageCompression = ({
           validFiles,
           qualityRef.current,
           formatRef.current,
+          targetSizeKBRef.current,
           "append"
         );
       } else {
@@ -169,6 +178,7 @@ export const useImageCompression = ({
           combinedFiles,
           qualityRef.current,
           formatRef.current,
+          targetSizeKBRef.current,
           "replace"
         );
       }
@@ -216,7 +226,9 @@ export const useImageCompression = ({
     (nextQuality: number) => {
       const clamped = Math.min(100, Math.max(10, Math.round(nextQuality)));
       qualityRef.current = clamped;
+      targetSizeKBRef.current = null;
       setQuality(clamped);
+      setTargetSizeKB(null);
 
       clearPendingDebounce();
 
@@ -230,6 +242,7 @@ export const useImageCompression = ({
           entriesRef.current.map((entry) => entry.file),
           clamped,
           formatRef.current,
+          null,
           "replace"
         );
       }, QUALITY_DEBOUNCE_MS);
@@ -255,8 +268,39 @@ export const useImageCompression = ({
         entriesRef.current.map((entry) => entry.file),
         qualityRef.current,
         nextFormat,
+        targetSizeKBRef.current,
         "replace"
       );
+    },
+    [clearPendingDebounce, compressFiles]
+  );
+
+  const onTargetSizeKBChange = useCallback(
+    (nextKB: number | null) => {
+      const normalized =
+        nextKB === null ? null : Math.min(10240, Math.max(5, Math.round(nextKB)));
+      if (normalized === targetSizeKBRef.current) {
+        return;
+      }
+
+      targetSizeKBRef.current = normalized;
+      setTargetSizeKB(normalized);
+      clearPendingDebounce();
+
+      if (entriesRef.current.length === 0) {
+        return;
+      }
+
+      debounceTimerRef.current = setTimeout(() => {
+        debounceTimerRef.current = null;
+        void compressFiles(
+          entriesRef.current.map((entry) => entry.file),
+          qualityRef.current,
+          formatRef.current,
+          normalized,
+          "replace"
+        );
+      }, QUALITY_DEBOUNCE_MS);
     },
     [clearPendingDebounce, compressFiles]
   );
@@ -309,15 +353,17 @@ export const useImageCompression = ({
     entriesRef.current = [];
     qualityRef.current = initialQuality;
     formatRef.current = initialFormat;
+    targetSizeKBRef.current = initialTargetSizeKB;
     zipGenerationRef.current += 1;
 
     setQuality(initialQuality);
     setOutputFormat(initialFormat);
+    setTargetSizeKB(initialTargetSizeKB);
     setCompressProgress(0);
     setLoading(false);
     setZipFile(null);
     setCompressedImages([]);
-  }, [clearPendingDebounce, initialFormat, initialQuality]);
+  }, [clearPendingDebounce, initialFormat, initialQuality, initialTargetSizeKB]);
 
   return {
     compressedImages,
@@ -325,10 +371,12 @@ export const useImageCompression = ({
     loading,
     quality,
     outputFormat,
+    targetSizeKB,
     compressProgress,
     handleImageUpload,
     onQualityChange,
     onFormatChange,
+    onTargetSizeKBChange,
     removeImage,
     resetCompression,
   };

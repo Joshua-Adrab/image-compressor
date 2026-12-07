@@ -13,10 +13,9 @@
       name="robots"
       content="index, follow, max-image-preview:large, max-snippet:-1"
     />
-    <link
-      rel="canonical"
-      href="https://freeimagecompressor.space/compress-png"
-    />
+    <link rel="canonical" href="https://freeimagecompressor.space/compress-png" />
+    <link rel="alternate" hreflang="en" href="https://freeimagecompressor.space/compress-png" />
+    <link rel="alternate" hreflang="x-default" href="https://freeimagecompressor.space/compress-png" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="apple-touch-icon" href="/logo180.png" />
     <link rel="manifest" href="/manifest.json" />
@@ -32,37 +31,66 @@
     />
 
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Image Compressor" />
-    <meta
-      property="og:url"
-      content="https://freeimagecompressor.space/compress-png"
-    />
-    <meta
-      property="og:title"
-      content="Compress PNG Online Free — Shrink PNG With Transparency"
-    />
-    <meta
-      property="og:description"
-      content="Reduce bulky PNG screenshots and transparent graphics by 60–85% right on your device without server uploads."
-    />
-    <meta
-      property="og:image"
-      content="https://freeimagecompressor.space/logo.png"
-    />
+    <meta property="og:url" content="https://freeimagecompressor.space/compress-png" />
+    <meta property="og:title" content="Compress PNG Online Free — Shrink PNG With Transparency" />
+    <meta property="og:description" content="Compress PNG screenshots and logos up to 85% smaller locally in your browser. Zero uploads, transparency preserved, batch ZIP export." />
+    <meta property="og:image" content="https://freeimagecompressor.space/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Free Image Compressor — 100% local JPG, PNG &amp; WebP optimizer with Target KB mode and zero uploads" />
+
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Compress PNG Online Free — Shrink PNG With Transparency" />
+    <meta
+      name="twitter:description"
+      content="Compress PNG screenshots and logos up to 85% smaller locally in your browser. Zero uploads, transparency preserved, batch ZIP export."
+    />
+    <meta name="twitter:image" content="https://freeimagecompressor.space/og-image.png" />
+    <meta name="twitter:image:alt" content="Free Image Compressor — 100% local JPG, PNG &amp; WebP optimizer with Target KB mode and zero uploads" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "Organization",
+            "@id": "https://freeimagecompressor.space/#organization",
+            "name": "Free Image Compressor",
+            "url": "https://freeimagecompressor.space/",
+            "logo": "https://freeimagecompressor.space/logo.png",
+            "sameAs": [
+              "https://github.com/Joshua-Adrab/image-compressor"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://freeimagecompressor.space/#website",
+            "name": "Image Compressor",
+            "url": "https://freeimagecompressor.space/",
+            "publisher": {
+              "@id": "https://freeimagecompressor.space/#organization"
+            },
+            "inLanguage": "en"
+          },
+          {
             "@type": "WebApplication",
+            "@id": "https://freeimagecompressor.space/compress-png#app",
             "name": "Compress PNG — Image Compressor",
             "url": "https://freeimagecompressor.space/compress-png",
-            "description": "Free local PNG compressor that preserves alpha transparency while cutting file sizes by 60–85% via smart WebP encoding.",
+            "description": "Compress PNG screenshots and logos up to 85% smaller locally in your browser. Zero uploads, transparency preserved, batch ZIP export.",
             "applicationCategory": "MultimediaApplication",
             "operatingSystem": "Web, Windows, macOS, Linux, Android",
+            "browserRequirements": "Requires a modern browser with HTML5 Canvas support",
+            "inLanguage": "en",
             "isAccessibleForFree": true,
+            "screenshot": "https://freeimagecompressor.space/og-image.png",
+            "softwareHelp": "https://freeimagecompressor.space/guide",
+            "sameAs": "https://github.com/Joshua-Adrab/image-compressor",
+            "publisher": {
+              "@id": "https://freeimagecompressor.space/#organization"
+            },
             "offers": {
               "@type": "Offer",
               "price": "0",
@@ -83,43 +111,6 @@
                 "position": 2,
                 "name": "Compress PNG",
                 "item": "https://freeimagecompressor.space/compress-png"
-              }
-            ]
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Will my transparent PNG background stay transparent?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Both Auto mode and WebP output preserve full 8-bit alpha transparency so logos, stickers, and cutouts keep clean transparent edges."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Why does Auto mode save compressed PNGs as .webp?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Converting lossless PNG to lossy WebP delivers 60–85% size savings with transparency support and works natively across Chrome, Safari, Firefox, Edge, iOS, and Android."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Are my confidential screenshots uploaded anywhere?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Never. Everything runs 100% locally in your browser or desktop app—making it safe for dashboards, invoices, design mockups, and internal documentation."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Can I paste screenshots straight from my clipboard?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Take a screenshot and press Ctrl+V (or Cmd+V on macOS) anywhere on the page to compress it immediately."
-                }
               }
             ]
           }

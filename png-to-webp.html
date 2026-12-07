@@ -13,10 +13,9 @@
       name="robots"
       content="index, follow, max-image-preview:large, max-snippet:-1"
     />
-    <link
-      rel="canonical"
-      href="https://freeimagecompressor.space/png-to-webp"
-    />
+    <link rel="canonical" href="https://freeimagecompressor.space/png-to-webp" />
+    <link rel="alternate" hreflang="en" href="https://freeimagecompressor.space/png-to-webp" />
+    <link rel="alternate" hreflang="x-default" href="https://freeimagecompressor.space/png-to-webp" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="apple-touch-icon" href="/logo180.png" />
     <link rel="manifest" href="/manifest.json" />
@@ -32,37 +31,66 @@
     />
 
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Image Compressor" />
-    <meta
-      property="og:url"
-      content="https://freeimagecompressor.space/png-to-webp"
-    />
-    <meta
-      property="og:title"
-      content="PNG to WebP Converter Free — Fast Local Batch Conversion"
-    />
-    <meta
-      property="og:description"
-      content="Batch-convert PNG and JPEG files to next-gen WebP directly on your device with full transparency and zero server uploads."
-    />
-    <meta
-      property="og:image"
-      content="https://freeimagecompressor.space/logo.png"
-    />
+    <meta property="og:url" content="https://freeimagecompressor.space/png-to-webp" />
+    <meta property="og:title" content="PNG to WebP Converter Free — Fast Local Batch Conversion" />
+    <meta property="og:description" content="Convert PNG and JPG images to lightweight WebP locally in your browser. Zero uploads, preserves transparency, and exports batch ZIPs." />
+    <meta property="og:image" content="https://freeimagecompressor.space/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Free Image Compressor — 100% local JPG, PNG &amp; WebP optimizer with Target KB mode and zero uploads" />
+
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PNG to WebP Converter Free — Fast Local Batch Conversion" />
+    <meta
+      name="twitter:description"
+      content="Convert PNG and JPG images to lightweight WebP locally in your browser. Zero uploads, preserves transparency, and exports batch ZIPs."
+    />
+    <meta name="twitter:image" content="https://freeimagecompressor.space/og-image.png" />
+    <meta name="twitter:image:alt" content="Free Image Compressor — 100% local JPG, PNG &amp; WebP optimizer with Target KB mode and zero uploads" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "Organization",
+            "@id": "https://freeimagecompressor.space/#organization",
+            "name": "Free Image Compressor",
+            "url": "https://freeimagecompressor.space/",
+            "logo": "https://freeimagecompressor.space/logo.png",
+            "sameAs": [
+              "https://github.com/Joshua-Adrab/image-compressor"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://freeimagecompressor.space/#website",
+            "name": "Image Compressor",
+            "url": "https://freeimagecompressor.space/",
+            "publisher": {
+              "@id": "https://freeimagecompressor.space/#organization"
+            },
+            "inLanguage": "en"
+          },
+          {
             "@type": "WebApplication",
+            "@id": "https://freeimagecompressor.space/png-to-webp#app",
             "name": "PNG to WebP Converter — Image Compressor",
             "url": "https://freeimagecompressor.space/png-to-webp",
-            "description": "Free local PNG and JPG to WebP batch converter with alpha transparency preservation and ZIP download.",
+            "description": "Convert PNG and JPG images to lightweight WebP locally in your browser. Zero uploads, preserves transparency, and exports batch ZIPs.",
             "applicationCategory": "MultimediaApplication",
             "operatingSystem": "Web, Windows, macOS, Linux, Android",
+            "browserRequirements": "Requires a modern browser with HTML5 Canvas support",
+            "inLanguage": "en",
             "isAccessibleForFree": true,
+            "screenshot": "https://freeimagecompressor.space/og-image.png",
+            "softwareHelp": "https://freeimagecompressor.space/guide",
+            "sameAs": "https://github.com/Joshua-Adrab/image-compressor",
+            "publisher": {
+              "@id": "https://freeimagecompressor.space/#organization"
+            },
             "offers": {
               "@type": "Offer",
               "price": "0",
@@ -83,43 +111,6 @@
                 "position": 2,
                 "name": "PNG to WebP",
                 "item": "https://freeimagecompressor.space/png-to-webp"
-              }
-            ]
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Does WebP support transparent backgrounds from PNG files?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. WebP natively supports full alpha-channel transparency, so PNG logos, UI assets, and cutouts remain transparent after conversion."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Do all major browsers support WebP images now?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Chrome, Safari (macOS & iOS), Firefox, Edge, Samsung Internet, and Opera all support WebP natively, covering more than 97% of global web users."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Does converting PNG and JPG to WebP help Google rankings?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Smaller WebP files directly improve Largest Contentful Paint (LCP) and mobile load speeds—key components of Google's Core Web Vitals page experience signals."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Can I convert multiple PNG files to WebP at once?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Drag and drop or select multiple files, adjust quality once, and click Download ZIP to save every converted .webp image together."
-                }
               }
             ]
           }

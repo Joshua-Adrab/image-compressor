@@ -13,10 +13,9 @@
       name="robots"
       content="index, follow, max-image-preview:large, max-snippet:-1"
     />
-    <link
-      rel="canonical"
-      href="https://freeimagecompressor.space/compress-jpg"
-    />
+    <link rel="canonical" href="https://freeimagecompressor.space/compress-jpg" />
+    <link rel="alternate" hreflang="en" href="https://freeimagecompressor.space/compress-jpg" />
+    <link rel="alternate" hreflang="x-default" href="https://freeimagecompressor.space/compress-jpg" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="apple-touch-icon" href="/logo180.png" />
     <link rel="manifest" href="/manifest.json" />
@@ -32,37 +31,66 @@
     />
 
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Image Compressor" />
-    <meta
-      property="og:url"
-      content="https://freeimagecompressor.space/compress-jpg"
-    />
-    <meta
-      property="og:title"
-      content="Compress JPG & JPEG Online Free — Reduce JPG File Size"
-    />
-    <meta
-      property="og:description"
-      content="Shrink camera photos and JPEGs up to 75% locally without uploading files. Free unlimited batch compression and ZIP export."
-    />
-    <meta
-      property="og:image"
-      content="https://freeimagecompressor.space/logo.png"
-    />
+    <meta property="og:url" content="https://freeimagecompressor.space/compress-jpg" />
+    <meta property="og:title" content="Compress JPG &amp; JPEG Online Free — Reduce JPG File Size" />
+    <meta property="og:description" content="Compress JPG and JPEG photos up to 75% smaller right in your browser. 100% local, zero uploads, EXIF removal, and batch ZIP export." />
+    <meta property="og:image" content="https://freeimagecompressor.space/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Free Image Compressor — 100% local JPG, PNG &amp; WebP optimizer with Target KB mode and zero uploads" />
+
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Compress JPG &amp; JPEG Online Free — Reduce JPG File Size" />
+    <meta
+      name="twitter:description"
+      content="Compress JPG and JPEG photos up to 75% smaller right in your browser. 100% local, zero uploads, EXIF removal, and batch ZIP export."
+    />
+    <meta name="twitter:image" content="https://freeimagecompressor.space/og-image.png" />
+    <meta name="twitter:image:alt" content="Free Image Compressor — 100% local JPG, PNG &amp; WebP optimizer with Target KB mode and zero uploads" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "Organization",
+            "@id": "https://freeimagecompressor.space/#organization",
+            "name": "Free Image Compressor",
+            "url": "https://freeimagecompressor.space/",
+            "logo": "https://freeimagecompressor.space/logo.png",
+            "sameAs": [
+              "https://github.com/Joshua-Adrab/image-compressor"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://freeimagecompressor.space/#website",
+            "name": "Image Compressor",
+            "url": "https://freeimagecompressor.space/",
+            "publisher": {
+              "@id": "https://freeimagecompressor.space/#organization"
+            },
+            "inLanguage": "en"
+          },
+          {
             "@type": "WebApplication",
+            "@id": "https://freeimagecompressor.space/compress-jpg#app",
             "name": "Compress JPG & JPEG — Image Compressor",
             "url": "https://freeimagecompressor.space/compress-jpg",
-            "description": "Free client-side JPG and JPEG image compressor with zero server uploads, EXIF metadata removal, and batch ZIP download.",
+            "description": "Compress JPG and JPEG photos up to 75% smaller right in your browser. 100% local, zero uploads, EXIF removal, and batch ZIP export.",
             "applicationCategory": "MultimediaApplication",
             "operatingSystem": "Web, Windows, macOS, Linux, Android",
+            "browserRequirements": "Requires a modern browser with HTML5 Canvas support",
+            "inLanguage": "en",
             "isAccessibleForFree": true,
+            "screenshot": "https://freeimagecompressor.space/og-image.png",
+            "softwareHelp": "https://freeimagecompressor.space/guide",
+            "sameAs": "https://github.com/Joshua-Adrab/image-compressor",
+            "publisher": {
+              "@id": "https://freeimagecompressor.space/#organization"
+            },
             "offers": {
               "@type": "Offer",
               "price": "0",
@@ -83,43 +111,6 @@
                 "position": 2,
                 "name": "Compress JPG",
                 "item": "https://freeimagecompressor.space/compress-jpg"
-              }
-            ]
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "How much can I reduce a JPG file size without visible blur?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Most original camera or phone JPEGs can be reduced by 50% to 75% at 60–75% quality with virtually no noticeable loss at standard viewing sizes."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Does compressing a JPG remove GPS location metadata?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Re-encoding a JPG through the local browser canvas strips EXIF tags such as GPS coordinates and camera serial numbers, protecting your privacy before sharing online."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Can I convert PNG or WebP images into compressed JPG here?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Because Output Format defaults to JPEG on this page, dropping a PNG or WebP will output a universally compatible compressed .jpg file."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What if my JPG is already compressed?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "If re-encoding an already compressed JPG fails to reduce bytes, Smart Size Guard automatically delivers your original file untouched instead of inflating it."
-                }
               }
             ]
           }

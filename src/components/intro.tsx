@@ -13,9 +13,9 @@ interface IntroProps {
 }
 
 const Intro = ({
-  titleLead = "Shrink images",
-  titleAccent = "without leaving your device",
-  subtitle = "Fast, private image optimization right in your browser. No file limits, no cloud servers, no tracking.",
+  titleLead = "Compress Images Online",
+  titleAccent = "100% locally on your device",
+  subtitle = "Free client-side JPG, PNG & WebP image compressor with Target KB mode, EXIF removal, and batch ZIP export. Zero server uploads.",
 }: IntroProps) => {
   return (
     <section className="pt-8 pb-6 text-center sm:pt-10 sm:pb-8">

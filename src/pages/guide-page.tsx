@@ -106,8 +106,38 @@ const GuidePage = () => {
               and scripts even finish downloading. Compressing that same asset
               to a 140 KB WebP file reduces network transfer time by more than
               90%, lowering bounce rates, improving crawl efficiency, and
-              cutting CDN bandwidth costs.
+              cutting CDN bandwidth costs. Need a guaranteed portal or LCP size
+              ceiling? Use our{" "}
+              <a
+                href="/compress-image-to-100kb"
+                className="text-brand font-medium underline underline-offset-4"
+              >
+                100 KB
+              </a>{" "}
+              or{" "}
+              <a
+                href="/compress-image-to-200kb"
+                className="text-brand font-medium underline underline-offset-4"
+              >
+                200 KB
+              </a>{" "}
+              target-size presets.
             </p>
+            <figure className="bg-card border-border mt-4 overflow-hidden rounded-2xl border p-2 shadow-xs">
+              <img
+                src="/images/compression-benchmark.png"
+                alt="File size savings benchmarks comparing PNG to WebP, camera JPEG compression, and 50 KB portal target compression"
+                width={1200}
+                height={600}
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-full rounded-xl"
+              />
+              <figcaption className="text-muted-foreground px-2 pt-2 pb-1 text-center text-xs">
+                Measured browser-side file size reductions across screenshots,
+                camera photos, and 50 KB / 100 KB portal targets.
+              </figcaption>
+            </figure>
           </section>
 
           <section id="lossy-vs-lossless" className="space-y-3">
@@ -170,9 +200,24 @@ const GuidePage = () => {
               </li>
               <li>
                 <strong className="text-foreground">Choose WebP</strong> when
-                publishing to websites, blogs, documentation, or modern apps.
-                WebP outperforms JPEG by roughly 25–35% at comparable perceptual
-                quality and shrinks transparent PNGs dramatically.
+                publishing to websites, blogs, documentation, or modern apps—try
+                our{" "}
+                <a
+                  href="/png-to-webp"
+                  className="text-brand font-medium underline underline-offset-4"
+                >
+                  PNG to WebP
+                </a>{" "}
+                or{" "}
+                <a
+                  href="/jpg-to-webp"
+                  className="text-brand font-medium underline underline-offset-4"
+                >
+                  JPG to WebP
+                </a>{" "}
+                converters. WebP outperforms JPEG by roughly 25–35% at
+                comparable perceptual quality and shrinks transparent PNGs
+                dramatically.
               </li>
               <li>
                 <strong className="text-foreground">Choose JPEG</strong> when
@@ -182,7 +227,28 @@ const GuidePage = () => {
                 <code className="bg-muted text-foreground rounded px-1.5 py-0.5 font-mono text-xs">
                   .jpg
                 </code>{" "}
-                files.
+                files (see{" "}
+                <a
+                  href="/compress-jpg"
+                  className="text-brand font-medium underline underline-offset-4"
+                >
+                  Compress JPG
+                </a>
+                ,{" "}
+                <a
+                  href="/webp-to-jpg"
+                  className="text-brand font-medium underline underline-offset-4"
+                >
+                  WebP to JPG
+                </a>
+                , or{" "}
+                <a
+                  href="/compress-image-to-50kb"
+                  className="text-brand font-medium underline underline-offset-4"
+                >
+                  Compress to 50 KB
+                </a>
+                ).
               </li>
             </ul>
           </section>
@@ -230,7 +296,14 @@ const GuidePage = () => {
               <span className="font-mono text-xs font-semibold">Original</span>.
               In addition, browser canvas re-encoding strips redundant camera
               EXIF metadata (including GPS coordinates), boosting both speed and
-              privacy.
+              privacy—or use our dedicated{" "}
+              <a
+                href="/remove-exif-metadata"
+                className="text-brand font-medium underline underline-offset-4"
+              >
+                Remove EXIF Metadata
+              </a>{" "}
+              tool at near-lossless 92% quality.
             </p>
           </section>
 

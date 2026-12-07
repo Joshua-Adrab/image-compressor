@@ -14,6 +14,16 @@
       content="index, follow, max-image-preview:large, max-snippet:-1"
     />
     <link rel="canonical" href="https://freeimagecompressor.space/guide" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://freeimagecompressor.space/guide"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://freeimagecompressor.space/guide"
+    />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="apple-touch-icon" href="/logo180.png" />
     <link rel="manifest" href="/manifest.json" />
@@ -29,6 +39,7 @@
     />
 
     <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Image Compressor" />
     <meta
       property="og:url"
@@ -36,7 +47,7 @@
     />
     <meta
       property="og:title"
-      content="The Complete Guide to Web Image Optimization & Compression"
+      content="Image Optimization & Compression Guide | Image Compressor"
     />
     <meta
       property="og:description"
@@ -44,29 +55,60 @@
     />
     <meta
       property="og:image"
-      content="https://freeimagecompressor.space/logo.png"
+      content="https://freeimagecompressor.space/images/compression-benchmark.png"
     />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="600" />
+    <meta
+      property="og:image:alt"
+      content="Local browser image compression benchmarks across PNG, JPG, WebP, and 50 KB targets"
+    />
+
     <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Image Optimization & Compression Guide | Image Compressor"
+    />
+    <meta
+      name="twitter:description"
+      content="Learn lossy vs. lossless compression, WebP vs. JPEG vs. PNG, and how image optimization improves Core Web Vitals and LCP."
+    />
+    <meta
+      name="twitter:image"
+      content="https://freeimagecompressor.space/images/compression-benchmark.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Local browser image compression benchmarks across PNG, JPG, WebP, and 50 KB targets"
+    />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "Organization",
+            "@id": "https://freeimagecompressor.space/#organization",
+            "name": "Free Image Compressor",
+            "url": "https://freeimagecompressor.space/",
+            "logo": "https://freeimagecompressor.space/logo.png",
+            "sameAs": [
+              "https://github.com/Joshua-Adrab/image-compressor"
+            ]
+          },
+          {
             "@type": "TechArticle",
             "headline": "The Complete Guide to Web Image Optimization & Compression",
+            "url": "https://freeimagecompressor.space/guide",
             "description": "Learn how image codecs work, how compression improves Google Core Web Vitals and Largest Contentful Paint, and how to select the right format and quality setting.",
+            "image": "https://freeimagecompressor.space/images/compression-benchmark.png",
             "datePublished": "2026-12-02",
-            "dateModified": "2026-12-02",
+            "dateModified": "2026-12-07",
             "author": {
-              "@type": "Organization",
-              "name": "Free Image Compressor",
-              "url": "https://freeimagecompressor.space/"
+              "@id": "https://freeimagecompressor.space/#organization"
             },
             "publisher": {
-              "@type": "Organization",
-              "name": "Image Compressor",
-              "url": "https://freeimagecompressor.space/"
+              "@id": "https://freeimagecompressor.space/#organization"
             },
             "mainEntityOfPage": "https://freeimagecompressor.space/guide",
             "inLanguage": "en"

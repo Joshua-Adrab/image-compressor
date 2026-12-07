@@ -105,13 +105,25 @@ const AboutPage = () => {
 
         <section className="bg-card border-border mt-6 space-y-3 rounded-2xl border p-6 shadow-xs">
           <h2 className="text-xl font-bold tracking-tight">
-            Our Commitment to Users
+            Open-Source Transparency &amp; Verification
           </h2>
           <p className="text-muted-foreground text-sm leading-relaxed">
-            We are committed to keeping Image Compressor fast, transparent, and
-            free to use—with clear educational guides to help you get the
-            smallest possible files at the highest visual clarity. Have a
-            question or suggestion? Reach out anytime via our{" "}
+            Anyone can audit our browser-side compression pipeline, strict
+            Content Security Policy, and Tauri desktop/Android build code on{" "}
+            <a
+              href="https://github.com/Joshua-Adrab/image-compressor"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-brand font-medium underline underline-offset-4"
+            >
+              GitHub (MIT License)
+            </a>
+            . We publish open source code so privacy claims are verifiable
+            rather than marketing promises.
+          </p>
+          <p className="text-muted-foreground text-sm leading-relaxed">
+            Have a question, benchmark suggestion, or bug report? Reach out
+            anytime via our{" "}
             <a
               href="/contact"
               className="text-brand font-medium underline underline-offset-4"
@@ -133,6 +145,14 @@ const AboutPage = () => {
               className="border-border bg-background text-foreground hover:border-brand/50 inline-flex items-center rounded-xl border px-4 py-2 text-sm font-medium transition-colors"
             >
               Read Optimization Guide
+            </a>
+            <a
+              href="https://github.com/Joshua-Adrab/image-compressor"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border-border bg-background text-foreground hover:border-brand/50 inline-flex items-center rounded-xl border px-4 py-2 text-sm font-medium transition-colors"
+            >
+              GitHub Repository
             </a>
           </div>
         </section>

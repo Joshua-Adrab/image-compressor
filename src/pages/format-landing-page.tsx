@@ -2,11 +2,8 @@ import AdSlot from "@/components/ad-slot";
 import CompressorWorkspace from "@/components/compressor-workspace";
 import Intro from "@/components/intro";
 import PageLayout from "@/components/page-layout";
-import {
-  FORMAT_PAGE_LIST,
-  FORMAT_PAGES,
-  type FormatPageKey,
-} from "@/data/format-pages";
+import { FORMAT_PAGES, type FormatPageKey } from "@/data/format-pages";
+import { TARGET_SIZE_TOOL_SUMMARIES } from "@/data/format-summaries";
 import { ArrowRight, BookOpen, ChevronDown, ChevronRight } from "lucide-react";
 
 interface FormatLandingPageProps {
@@ -15,7 +12,7 @@ interface FormatLandingPageProps {
 
 const FormatLandingPage = ({ pageKey }: FormatLandingPageProps) => {
   const config = FORMAT_PAGES[pageKey];
-  const relatedTools = FORMAT_PAGE_LIST.filter((tool) => tool.key !== pageKey);
+  const relatedTools = config.relatedKeys.map((key) => FORMAT_PAGES[key]);
 
   return (
     <PageLayout activePage={pageKey} showToaster>
@@ -39,6 +36,7 @@ const FormatLandingPage = ({ pageKey }: FormatLandingPageProps) => {
       <CompressorWorkspace
         initialQuality={config.initialQuality}
         initialFormat={config.initialFormat}
+        initialTargetSizeKB={config.initialTargetSizeKB ?? null}
       />
 
       <AdSlot slot={import.meta.env.VITE_ADSENSE_SLOT_HOME_MID} />
@@ -56,6 +54,70 @@ const FormatLandingPage = ({ pageKey }: FormatLandingPageProps) => {
               {paragraph}
             </p>
           ))}
+        </section>
+
+        <section aria-labelledby="benchmark-table-heading" className="space-y-4">
+          <h2
+            id="benchmark-table-heading"
+            className="text-center text-xl font-bold tracking-tight sm:text-2xl"
+          >
+            {config.benchmarkHeading}
+          </h2>
+          <div className="bg-card border-border overflow-hidden rounded-2xl border shadow-xs">
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-left text-sm">
+                <caption className="sr-only">{config.benchmarkHeading}</caption>
+                <thead>
+                  <tr className="bg-muted/80 border-border border-b">
+                    <th scope="col" className="px-4 py-3 font-semibold">
+                      Sample Scenario
+                    </th>
+                    <th scope="col" className="px-4 py-3 font-semibold">
+                      Original
+                    </th>
+                    <th scope="col" className="px-4 py-3 font-semibold">
+                      Optimized Output
+                    </th>
+                    <th scope="col" className="px-4 py-3 font-semibold">
+                      Result
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-border divide-y">
+                  {config.benchmarks.map((row) => (
+                    <tr key={row.scenario} className="hover:bg-muted/35">
+                      <td className="px-4 py-3 font-medium">{row.scenario}</td>
+                      <td className="text-muted-foreground px-4 py-3 font-mono whitespace-nowrap">
+                        {row.originalSize}
+                      </td>
+                      <td className="px-4 py-3 font-mono font-semibold whitespace-nowrap">
+                        {row.optimizedSize}
+                      </td>
+                      <td className="text-success px-4 py-3 font-mono font-semibold whitespace-nowrap">
+                        {row.reduction}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <figure className="bg-card border-border overflow-hidden rounded-2xl border p-2 shadow-xs">
+            <img
+              src="/images/compression-benchmark.png"
+              alt="Typical local browser image compression file size savings across PNG screenshots, camera JPG photos, and 50 KB portal targets"
+              width={1200}
+              height={600}
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-full rounded-xl"
+            />
+            <figcaption className="text-muted-foreground px-2 pt-2 pb-1 text-center text-xs">
+              Verified local HTML5 Canvas encoding savings with zero server
+              uploads.
+            </figcaption>
+          </figure>
         </section>
 
         <section>
@@ -109,9 +171,9 @@ const FormatLandingPage = ({ pageKey }: FormatLandingPageProps) => {
 
         <section className="space-y-4">
           <h2 className="text-center text-lg font-bold tracking-tight">
-            More Local Image Tools &amp; Guides
+            Related Local Image Tools &amp; Target Sizes
           </h2>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {relatedTools.map((tool) => (
               <a
                 key={tool.key}
@@ -120,7 +182,7 @@ const FormatLandingPage = ({ pageKey }: FormatLandingPageProps) => {
               >
                 <span>{tool.shortName}</span>
                 <ArrowRight
-                  className="text-muted-foreground group-hover:text-brand size-4 transition-transform group-hover:translate-x-0.5"
+                  className="text-muted-foreground group-hover:text-brand size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </a>
@@ -134,10 +196,24 @@ const FormatLandingPage = ({ pageKey }: FormatLandingPageProps) => {
                 Optimization Guide
               </span>
               <ArrowRight
-                className="text-muted-foreground group-hover:text-brand size-4 transition-transform group-hover:translate-x-0.5"
+                className="text-muted-foreground group-hover:text-brand size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </a>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+            {TARGET_SIZE_TOOL_SUMMARIES.filter((t) => t.key !== pageKey).map(
+              (tool) => (
+                <a
+                  key={tool.key}
+                  href={tool.href}
+                  className="bg-muted/70 border-border text-muted-foreground hover:border-brand/50 hover:text-foreground rounded-full border px-3 py-1 text-xs font-medium transition-colors"
+                >
+                  {tool.shortName}
+                </a>
+              )
+            )}
           </div>
         </section>
       </div>

@@ -7,10 +7,20 @@
     <title>About Image Compressor — 100% Local Browser Image Optimizer</title>
     <meta
       name="description"
-      content="Learn about Free Image Compressor: our 100% local-first privacy architecture, browser-native speed, and cross-device web optimization."
+      content="Learn about Free Image Compressor: our 100% local-first privacy architecture, open-source code, and cross-device web optimization."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://freeimagecompressor.space/about" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://freeimagecompressor.space/about"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://freeimagecompressor.space/about"
+    />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="apple-touch-icon" href="/logo180.png" />
     <link rel="manifest" href="/manifest.json" />
@@ -26,19 +36,40 @@
     />
 
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Image Compressor" />
+    <meta property="og:url" content="https://freeimagecompressor.space/about" />
     <meta
-      property="og:url"
-      content="https://freeimagecompressor.space/about"
+      property="og:title"
+      content="About Image Compressor — 100% Local Browser Image Optimizer"
     />
-    <meta property="og:title" content="About Image Compressor" />
     <meta
       property="og:description"
-      content="Free, 100% local image compression built for privacy and speed directly in your browser."
+      content="Free, open-source, 100% local image compression built for privacy and speed directly in your browser."
     />
     <meta
       property="og:image"
-      content="https://freeimagecompressor.space/logo.png"
+      content="https://freeimagecompressor.space/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Free Image Compressor — 100% local JPG, PNG & WebP optimizer"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="About Image Compressor — 100% Local Browser Image Optimizer"
+    />
+    <meta
+      name="twitter:description"
+      content="Free, open-source, 100% local image compression built for privacy and speed directly in your browser."
+    />
+    <meta
+      name="twitter:image"
+      content="https://freeimagecompressor.space/og-image.png"
     />
 
     <script type="application/ld+json">
@@ -46,10 +77,23 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "Organization",
+            "@id": "https://freeimagecompressor.space/#organization",
+            "name": "Free Image Compressor",
+            "url": "https://freeimagecompressor.space/",
+            "logo": "https://freeimagecompressor.space/logo.png",
+            "sameAs": [
+              "https://github.com/Joshua-Adrab/image-compressor"
+            ]
+          },
+          {
             "@type": "AboutPage",
             "name": "About Image Compressor",
             "url": "https://freeimagecompressor.space/about",
-            "description": "Mission, local-first technical architecture, and privacy commitment of Free Image Compressor."
+            "description": "Mission, local-first technical architecture, open-source verification, and privacy commitment of Free Image Compressor.",
+            "mainEntity": {
+              "@id": "https://freeimagecompressor.space/#organization"
+            }
           },
           {
             "@type": "BreadcrumbList",

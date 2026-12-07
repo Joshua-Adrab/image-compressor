@@ -1,3 +1,4 @@
+import { isToolPageKey } from "@/data/format-summaries";
 import "@/index.css";
 import { StrictMode, type ReactElement } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
@@ -5,16 +6,14 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 const pageKey = document.documentElement.dataset.page;
 
 async function loadPage(): Promise<ReactElement> {
+  if (isToolPageKey(pageKey)) {
+    const { default: FormatLandingPage } = await import(
+      "@/pages/format-landing-page"
+    );
+    return <FormatLandingPage pageKey={pageKey} />;
+  }
+
   switch (pageKey) {
-    case "compress-jpg":
-    case "compress-png":
-    case "png-to-webp":
-    case "compress-webp": {
-      const { default: FormatLandingPage } = await import(
-        "@/pages/format-landing-page"
-      );
-      return <FormatLandingPage pageKey={pageKey} />;
-    }
     case "guide": {
       const { default: GuidePage } = await import("@/pages/guide-page");
       return <GuidePage />;

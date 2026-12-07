@@ -1,4 +1,4 @@
-export type OutputFormat = "auto" | "webp" | "jpeg";
+export type OutputFormat = "auto" | "webp" | "jpeg" | "png";
 
 export interface CompressedImage {
   id: string;

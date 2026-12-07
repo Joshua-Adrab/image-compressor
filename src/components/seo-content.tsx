@@ -1,4 +1,8 @@
-import { FORMAT_TOOL_SUMMARIES } from "@/data/format-summaries";
+import {
+  CONVERTER_TOOL_SUMMARIES,
+  FORMAT_TOOL_SUMMARIES,
+  TARGET_SIZE_TOOL_SUMMARIES,
+} from "@/data/format-summaries";
 import {
   ArrowRight,
   BookOpen,
@@ -263,11 +267,56 @@ const SeoContent = () => {
                 </p>
               </div>
               <span className="bg-muted text-foreground/85 border-border mt-3 inline-flex w-fit rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold">
-                Default: {tool.initialFormat.toUpperCase()} ·{" "}
-                {tool.initialQuality}%
+                {tool.badgeText}
               </span>
             </a>
           ))}
+        </div>
+
+        <div className="mt-6 grid gap-4 lg:grid-cols-2">
+          <div className="bg-card border-border rounded-2xl border p-5 shadow-xs">
+            <h3 className="text-sm font-bold tracking-tight">
+              Compress Image to Exact File Size (KB / MB)
+            </h3>
+            <p className="text-muted-foreground mt-1 text-xs leading-relaxed">
+              Pre-configured local binary-search presets for passport portals,
+              exam forms, job applications, and Core Web Vitals budgets.
+            </p>
+            <div className="mt-3.5 flex flex-wrap gap-2">
+              {TARGET_SIZE_TOOL_SUMMARIES.map((tool) => (
+                <a
+                  key={tool.key}
+                  href={tool.href}
+                  className="bg-muted/70 border-border text-foreground hover:border-brand/50 hover:text-brand inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors"
+                >
+                  <span>{tool.shortName}</span>
+                  <ArrowRight className="size-3" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="bg-card border-border rounded-2xl border p-5 shadow-xs">
+            <h3 className="text-sm font-bold tracking-tight">
+              Format Converters &amp; Privacy Utilities
+            </h3>
+            <p className="text-muted-foreground mt-1 text-xs leading-relaxed">
+              Convert between JPG, PNG, and WebP, strip hidden GPS EXIF tags, or
+              batch-optimize large folders locally with zero uploads.
+            </p>
+            <div className="mt-3.5 flex flex-wrap gap-2">
+              {CONVERTER_TOOL_SUMMARIES.map((tool) => (
+                <a
+                  key={tool.key}
+                  href={tool.href}
+                  className="bg-muted/70 border-border text-foreground hover:border-brand/50 hover:text-brand inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors"
+                >
+                  <span>{tool.shortName}</span>
+                  <ArrowRight className="size-3" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -436,6 +485,22 @@ const SeoContent = () => {
             </div>
           ))}
         </div>
+
+        <figure className="bg-card border-border overflow-hidden rounded-2xl border p-2 shadow-xs">
+          <img
+            src="/images/compression-benchmark.png"
+            alt="Local browser image compression benchmarks comparing Retina PNG screenshots, camera JPG photos, and 50 KB portal targets"
+            width={1200}
+            height={600}
+            loading="lazy"
+            decoding="async"
+            className="h-auto w-full rounded-xl"
+          />
+          <figcaption className="text-muted-foreground px-2 pt-2 pb-1 text-center text-xs">
+            Real-world local encoding savings across PNG-to-WebP, camera JPEG,
+            and Target 50 KB portal compression modes.
+          </figcaption>
+        </figure>
       </section>
 
       <section id="use-cases" aria-labelledby="use-cases-heading">

@@ -1,13 +1,11 @@
 import { ThemeToggle } from "@/components/mode-toggle";
+import type { ToolPageKey } from "@/data/format-summaries";
 import { isTauriAndroid } from "@/lib/platform";
 import { cn } from "@/lib/utils";
 
 export type SitePage =
   | "home"
-  | "compress-jpg"
-  | "compress-png"
-  | "png-to-webp"
-  | "compress-webp"
+  | ToolPageKey
   | "guide"
   | "about"
   | "contact"

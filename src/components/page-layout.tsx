@@ -1,6 +1,7 @@
 import Footer from "@/components/footer";
 import Header, { type SitePage } from "@/components/header";
 import { ThemeProvider } from "@/components/theme-provider";
+import { isTauri } from "@/lib/platform";
 import { lazy, Suspense, useEffect, useState } from "react";
 
 const LazyToaster = lazy(() =>
@@ -22,6 +23,16 @@ const PageLayout = ({
 
   useEffect(() => {
     setMounted(true);
+
+    if (
+      import.meta.env.PROD &&
+      !isTauri() &&
+      "serviceWorker" in navigator
+    ) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {
+        // Ignore service worker registration errors in restricted contexts.
+      });
+    }
   }, []);
 
   return (

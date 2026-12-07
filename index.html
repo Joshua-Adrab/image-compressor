@@ -7,20 +7,16 @@
     <title>Free Image Compressor Online — Compress JPG, PNG &amp; WebP</title>
     <meta
       name="description"
-      content="Compress JPG, PNG, and WebP images up to 85% smaller in your browser. 100% local processing, zero uploads, and batch ZIP export."
+      content="Compress JPG, PNG, and WebP images up to 85% smaller in your browser. 100% local processing, Target KB mode, zero uploads, batch ZIP."
     />
     <meta
       name="keywords"
-      content="image compressor, compress image online free, reduce image file size, compress jpg, compress png to webp, webp converter, bulk image optimizer, local image compressor, offline photo compressor, core web vitals image optimization"
+      content="image compressor, compress image online free, compress image to 50kb, compress image to 100kb, reduce image file size, compress jpg, png to webp, webp converter, bulk image optimizer, local image compressor, offline photo compressor, remove exif metadata"
     />
     <meta name="author" content="Free Image Compressor" />
     <meta
       name="robots"
       content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-    />
-    <meta
-      name="google-site-verification"
-      content="ouUFVW0Q5OHRm2eipPggjKgpgLkkRPnUZQmZfKNfdBQ"
     />
     <meta
       name="google-site-verification"
@@ -63,15 +59,17 @@
     />
     <meta
       property="og:description"
-      content="Optimize JPG, JPEG, PNG, and WebP images locally on your device with zero uploads, smart PNG-to-WebP conversion, and batch ZIP download."
+      content="Compress JPG, PNG, and WebP images up to 85% smaller locally on your device with Target KB mode, EXIF removal, and batch ZIP export."
     />
     <meta
       property="og:image"
-      content="https://freeimagecompressor.space/logo.png"
+      content="https://freeimagecompressor.space/og-image.png"
     />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Image Compressor — Free Local Image Optimization Tool"
+      content="Free Image Compressor — 100% local JPG, PNG & WebP optimizer with Target KB mode and zero uploads"
     />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -81,11 +79,15 @@
     />
     <meta
       name="twitter:description"
-      content="Compress JPG, PNG, and WebP images up to 85% smaller directly in your browser. Zero server uploads, unlimited batch ZIP export, works offline."
+      content="Compress JPG, PNG, and WebP up to 85% smaller directly in your browser. Zero uploads, Target KB mode, batch ZIP export, works offline."
     />
     <meta
       name="twitter:image"
-      content="https://freeimagecompressor.space/logo.png"
+      content="https://freeimagecompressor.space/og-image.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Free Image Compressor — 100% local JPG, PNG & WebP optimizer with Target KB mode and zero uploads"
     />
 
     <script type="application/ld+json">
@@ -93,11 +95,30 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "Organization",
+            "@id": "https://freeimagecompressor.space/#organization",
+            "name": "Free Image Compressor",
+            "url": "https://freeimagecompressor.space/",
+            "logo": "https://freeimagecompressor.space/logo.png",
+            "sameAs": [
+              "https://github.com/Joshua-Adrab/image-compressor"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer support",
+              "email": "support@freeimagecompressor.space",
+              "url": "https://freeimagecompressor.space/contact"
+            }
+          },
+          {
             "@type": "WebSite",
             "@id": "https://freeimagecompressor.space/#website",
             "name": "Image Compressor",
             "url": "https://freeimagecompressor.space/",
-            "description": "Free and open-source client-side image compressor for JPG, JPEG, PNG, and WebP files.",
+            "description": "Free and open-source client-side image compressor for JPG, JPEG, PNG, and WebP files with Target KB mode and offline support.",
+            "publisher": {
+              "@id": "https://freeimagecompressor.space/#organization"
+            },
             "inLanguage": "en"
           },
           {
@@ -105,143 +126,34 @@
             "@id": "https://freeimagecompressor.space/#app",
             "name": "Image Compressor",
             "url": "https://freeimagecompressor.space/",
-            "description": "Compress JPG, JPEG, PNG, and WebP images locally in your browser with zero uploads, smart PNG-to-WebP conversion, clipboard paste, and batch ZIP downloads.",
+            "description": "Compress JPG, JPEG, PNG, and WebP images locally in your browser with zero uploads, Target Size KB mode, smart PNG-to-WebP conversion, EXIF stripping, and batch ZIP downloads.",
             "applicationCategory": "MultimediaApplication",
             "operatingSystem": "Web, Windows, macOS, Linux, Android",
             "browserRequirements": "Requires a modern browser with HTML5 Canvas support",
-            "softwareVersion": "1.0.1",
+            "softwareVersion": "1.1.0",
+            "inLanguage": "en",
             "isAccessibleForFree": true,
+            "screenshot": "https://freeimagecompressor.space/og-image.png",
+            "image": "https://freeimagecompressor.space/og-image.png",
+            "softwareHelp": "https://freeimagecompressor.space/guide",
+            "sameAs": "https://github.com/Joshua-Adrab/image-compressor",
             "offers": {
               "@type": "Offer",
               "price": "0",
               "priceCurrency": "USD"
             },
             "featureList": [
-              "100% local client-side image compression with zero uploads",
-              "Supports JPG, JPEG, PNG, and WebP formats",
-              "Smart PNG-to-WebP conversion with alpha transparency preserved",
-              "Custom quality slider with Compact, Balanced, High, and Max presets",
+              "100% local client-side image compression with zero server uploads",
+              "Supports JPG, JPEG, PNG, and WebP compression and cross-format conversion",
+              "Automatic Target File Size (KB / MB) binary-search mode (20KB, 50KB, 100KB, 200KB, 500KB, 1MB)",
+              "Smart PNG-to-WebP conversion with full alpha transparency preserved",
+              "Automatic EXIF and GPS metadata stripping for photo privacy",
               "Smart Size Guard prevents re-compressed images from becoming larger",
-              "Unlimited batch compression and one-click ZIP archive download",
-              "Clipboard paste support (Ctrl+V / Cmd+V) and offline operation"
+              "Unlimited batch processing, clipboard paste (Ctrl+V), one-click ZIP export, and offline PWA support"
             ],
             "publisher": {
-              "@type": "Organization",
-              "name": "Free Image Compressor",
-              "url": "https://freeimagecompressor.space/"
-            },
-            "image": "https://freeimagecompressor.space/logo.png"
-          },
-          {
-            "@type": "HowTo",
-            "name": "How to Compress Images Online Locally Without Uploading",
-            "description": "Shrink JPG, PNG, and WebP images directly in your browser in three quick steps.",
-            "totalTime": "PT30S",
-            "step": [
-              {
-                "@type": "HowToStep",
-                "position": 1,
-                "name": "Select Quality & Output Format",
-                "text": "Pick a quality preset (Compact 40%, Balanced 60%, High 80%, or Max 95%) or adjust the slider, then choose Auto, WebP, or JPEG output."
-              },
-              {
-                "@type": "HowToStep",
-                "position": 2,
-                "name": "Drop, Browse, or Paste Images",
-                "text": "Drag and drop JPG, JPEG, PNG, or WebP files into the drop zone, browse your device, or press Ctrl+V to paste images from your clipboard."
-              },
-              {
-                "@type": "HowToStep",
-                "position": 3,
-                "name": "Inspect Savings & Download",
-                "text": "Preview each compressed image, verify the size reduction, and download individual files or export the entire batch as a ZIP archive."
-              }
-            ]
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Are my images uploaded to a server when I use Image Compressor?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No. Image Compressor runs 100% locally inside your browser or desktop app. Your images are read and compressed directly in device memory using browser-native encoding APIs, so no files are ever uploaded, stored, or shared with any remote server."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Which image formats are supported?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "You can upload JPG, JPEG, PNG, and WebP images. In Auto mode, JPEG and WebP files keep their native format while PNG files are converted to WebP for significantly smaller sizes with transparency preserved. You can also explicitly convert any batch to WebP or JPEG."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Is there a file size limit or daily compression limit?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "There are no artificial file-count restrictions, daily quotas, watermarks, or sign-up paywalls. Because compression runs on your own device hardware, practical batch capacity depends only on your browser and available memory."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Why are PNG files converted to WebP in Auto mode?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Standard PNG is strictly lossless, meaning HTML5 canvas quality settings cannot shrink PNG bytes effectively and often inflate them. Converting PNG to lossy WebP preserves alpha transparency while typically reducing file size by 60% to 85%."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What happens if compressing an image makes the file larger?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Image Compressor includes an automatic Smart Size Guard. When keeping the same format, if the re-encoded output is equal to or larger than your input file, the tool automatically falls back to your original file so you never download a bigger image."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What is the best quality setting for websites and SEO?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "For most websites, blogs, and landing pages, Balanced (60%) to High (80%) provides the best trade-off between sharp visual quality and fast Largest Contentful Paint (LCP). Use Compact (40%) for small thumbnails or email attachments."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Can I compress multiple images at once and download a ZIP?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Select or drag multiple images at once—or paste images from your clipboard with Ctrl+V—and click Download ZIP to save the entire optimized batch in a single compressed_images.zip archive."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Does Image Compressor work offline?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Once the web app is loaded in your browser, all compression logic runs locally on your device so you can keep optimizing images offline without an internet connection."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Does compression remove EXIF metadata from photos?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Re-encoding an image through the browser canvas pipeline naturally strips unnecessary EXIF metadata such as camera serial numbers and GPS coordinates, which both shrinks file size and protects your privacy when sharing photos online."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Is Image Compressor completely free to use?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Image Compressor is 100% free to use with no account registration, no watermarks, and no daily compression limits. All processing runs directly on your device."
-                }
-              }
-            ]
+              "@id": "https://freeimagecompressor.space/#organization"
+            }
           }
         ]
       }

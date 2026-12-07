@@ -13,10 +13,9 @@
       name="robots"
       content="index, follow, max-image-preview:large, max-snippet:-1"
     />
-    <link
-      rel="canonical"
-      href="https://freeimagecompressor.space/compress-webp"
-    />
+    <link rel="canonical" href="https://freeimagecompressor.space/compress-webp" />
+    <link rel="alternate" hreflang="en" href="https://freeimagecompressor.space/compress-webp" />
+    <link rel="alternate" hreflang="x-default" href="https://freeimagecompressor.space/compress-webp" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="apple-touch-icon" href="/logo180.png" />
     <link rel="manifest" href="/manifest.json" />
@@ -32,37 +31,66 @@
     />
 
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Image Compressor" />
-    <meta
-      property="og:url"
-      content="https://freeimagecompressor.space/compress-webp"
-    />
-    <meta
-      property="og:title"
-      content="Compress WebP Online Free — Reduce WebP File Size Locally"
-    />
-    <meta
-      property="og:description"
-      content="Re-optimize heavy WebP files locally with Smart Size Guard protection, full transparency support, and instant ZIP download."
-    />
-    <meta
-      property="og:image"
-      content="https://freeimagecompressor.space/logo.png"
-    />
+    <meta property="og:url" content="https://freeimagecompressor.space/compress-webp" />
+    <meta property="og:title" content="Compress WebP Online Free — Reduce WebP File Size Locally" />
+    <meta property="og:description" content="Compress oversized WebP images locally in your browser with Smart Size Guard. Zero uploads, transparency preserved, batch ZIP export." />
+    <meta property="og:image" content="https://freeimagecompressor.space/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Free Image Compressor — 100% local JPG, PNG &amp; WebP optimizer with Target KB mode and zero uploads" />
+
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Compress WebP Online Free — Reduce WebP File Size Locally" />
+    <meta
+      name="twitter:description"
+      content="Compress oversized WebP images locally in your browser with Smart Size Guard. Zero uploads, transparency preserved, batch ZIP export."
+    />
+    <meta name="twitter:image" content="https://freeimagecompressor.space/og-image.png" />
+    <meta name="twitter:image:alt" content="Free Image Compressor — 100% local JPG, PNG &amp; WebP optimizer with Target KB mode and zero uploads" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "Organization",
+            "@id": "https://freeimagecompressor.space/#organization",
+            "name": "Free Image Compressor",
+            "url": "https://freeimagecompressor.space/",
+            "logo": "https://freeimagecompressor.space/logo.png",
+            "sameAs": [
+              "https://github.com/Joshua-Adrab/image-compressor"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://freeimagecompressor.space/#website",
+            "name": "Image Compressor",
+            "url": "https://freeimagecompressor.space/",
+            "publisher": {
+              "@id": "https://freeimagecompressor.space/#organization"
+            },
+            "inLanguage": "en"
+          },
+          {
             "@type": "WebApplication",
+            "@id": "https://freeimagecompressor.space/compress-webp#app",
             "name": "Compress WebP — Image Compressor",
             "url": "https://freeimagecompressor.space/compress-webp",
-            "description": "Free client-side WebP compressor with Smart Size Guard, transparency preservation, and optional WebP-to-JPEG conversion.",
+            "description": "Compress oversized WebP images locally in your browser with Smart Size Guard. Zero uploads, transparency preserved, batch ZIP export.",
             "applicationCategory": "MultimediaApplication",
             "operatingSystem": "Web, Windows, macOS, Linux, Android",
+            "browserRequirements": "Requires a modern browser with HTML5 Canvas support",
+            "inLanguage": "en",
             "isAccessibleForFree": true,
+            "screenshot": "https://freeimagecompressor.space/og-image.png",
+            "softwareHelp": "https://freeimagecompressor.space/guide",
+            "sameAs": "https://github.com/Joshua-Adrab/image-compressor",
+            "publisher": {
+              "@id": "https://freeimagecompressor.space/#organization"
+            },
             "offers": {
               "@type": "Offer",
               "price": "0",
@@ -83,43 +111,6 @@
                 "position": 2,
                 "name": "Compress WebP",
                 "item": "https://freeimagecompressor.space/compress-webp"
-              }
-            ]
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Can compressing a WebP file accidentally make it bigger?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No. Our Smart Size Guard compares compressed byte size against the source WebP and automatically falls back to your original file whenever compression does not save space."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Will transparent WebP images keep their transparency?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Re-compressing WebP in WebP or Auto mode retains full alpha transparency cleanly."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Can I convert WebP files to JPG on this page?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Simply switch the Output Format toggle from WebP to JPEG and all loaded images will re-encode into compressed .jpg files locally."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Is WebP compression completely private and offline?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Every file stays on your device from start to finish with zero server uploads, zero watermarks, and full offline functionality."
-                }
               }
             ]
           }

@@ -4,18 +4,32 @@ import fs from "fs";
 import path from "path";
 import { defineConfig, type Plugin } from "vite";
 
-const CLEAN_URL_PAGES = new Set([
+const PAGE_SLUGS = [
   "compress-jpg",
   "compress-png",
   "png-to-webp",
   "compress-webp",
+  "compress-image-to-20kb",
+  "compress-image-to-50kb",
+  "compress-image-to-100kb",
+  "compress-image-to-200kb",
+  "compress-image-to-500kb",
+  "compress-image-to-1mb",
+  "jpg-to-webp",
+  "webp-to-jpg",
+  "webp-to-png",
+  "png-to-jpg",
+  "remove-exif-metadata",
+  "bulk-image-compressor",
   "guide",
   "about",
   "privacy-policy",
   "terms-of-service",
   "contact",
   "404",
-]);
+] as const;
+
+const CLEAN_URL_PAGES = new Set<string>(PAGE_SLUGS);
 
 function cleanUrlsPlugin(): Plugin {
   const rewriteCleanUrl = (
@@ -69,38 +83,33 @@ function cleanUrlsPlugin(): Plugin {
   };
 }
 
+const htmlInputs: Record<string, string> = {
+  main: path.resolve(__dirname, "index.html"),
+  ...Object.fromEntries(
+    PAGE_SLUGS.map((slug) => [slug, path.resolve(__dirname, `${slug}.html`)])
+  ),
+};
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(), cleanUrlsPlugin()],
-    resolve: {
-      alias: {
-        "@": path.resolve(__dirname, "./src"),
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+    },
+  },
+  server: {
+    open: true,
+  },
+  build: {
+    target: "esnext",
+    minify: "esbuild",
+    sourcemap: false,
+    rollupOptions: {
+      input: htmlInputs,
+      output: {
+        experimentalMinChunkSize: 15000,
       },
-    },
-    server: {
-      open: true,
-    },
-    build: {
-      target: "esnext",
-      minify: "esbuild",
-      sourcemap: false,
-      rollupOptions: {
-        input: {
-          main: path.resolve(__dirname, "index.html"),
-          compressJpg: path.resolve(__dirname, "compress-jpg.html"),
-          compressPng: path.resolve(__dirname, "compress-png.html"),
-          pngToWebp: path.resolve(__dirname, "png-to-webp.html"),
-          compressWebp: path.resolve(__dirname, "compress-webp.html"),
-          guide: path.resolve(__dirname, "guide.html"),
-          about: path.resolve(__dirname, "about.html"),
-          privacyPolicy: path.resolve(__dirname, "privacy-policy.html"),
-          termsOfService: path.resolve(__dirname, "terms-of-service.html"),
-          contact: path.resolve(__dirname, "contact.html"),
-          notFound: path.resolve(__dirname, "404.html"),
-        },
-        output: {
-          experimentalMinChunkSize: 15000,
-        },
       treeshake: true,
     },
   },
